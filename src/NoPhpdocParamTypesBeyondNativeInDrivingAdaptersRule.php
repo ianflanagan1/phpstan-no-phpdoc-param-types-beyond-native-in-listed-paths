@@ -163,7 +163,7 @@ final readonly class NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRule impleme
             default => sprintf('Give `%s` a native type that covers `%s`, and `%s()` its own PHPDoc `@param` of that type, which replaces the inherited tag, %s', $variable, $parameter->getPhpDocType()->describe(VerbosityLevel::precise()), $methodName, $parse),
         };
 
-        return $error->tip($tip)->build();
+        return $error->tip($tip . " Don't check the value with `assert()` or a check that throws in the method; parse it in the factory method.")->build();
     }
 
     private static function shortName(string $className): string

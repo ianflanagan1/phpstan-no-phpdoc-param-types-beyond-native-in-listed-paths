@@ -52,7 +52,7 @@ final readonly class OrderController
 
 ```text
 `OrderController::show()` takes `$ids` as `list<int>` by PHPDoc, but a framework calls it through reflection, and nothing checks that call against the tag.
-💡 Declare only the native type (`array $ids`): delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result.
+💡 Declare only the native type (`array $ids`): delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result. Don't check the value with `assert()` or a check that throws in the method; parse it in the factory method.
 ```
 
 A tag on a parameter with no native type, where one native type holds every value of the PHPDoc type:
@@ -66,7 +66,7 @@ public function handle($name): void
 
 ```text
 `Untyped::handle()` takes `$name` as `non-empty-string|null` by PHPDoc, but a framework calls it through reflection, and nothing checks that call against the tag.
-💡 Declare only the native type (`?string $name`): add it, delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result.
+💡 Declare only the native type (`?string $name`): add it, delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result. Don't check the value with `assert()` or a check that throws in the method; parse it in the factory method.
 ```
 
 Where no one native type does:
@@ -80,7 +80,7 @@ public function handle($key): void
 
 ```text
 `Untyped::handle()` takes `$key` as `int|string` by PHPDoc, but a framework calls it through reflection, and nothing checks that call against the tag.
-💡 Give `$key` a native type that covers `int|string`, delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result.
+💡 Give `$key` a native type that covers `int|string`, delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result. Don't check the value with `assert()` or a check that throws in the method; parse it in the factory method.
 ```
 
 A type the method inherits:
@@ -101,10 +101,12 @@ final readonly class InheritsTags implements ShowsOrders
 
 ```text
 `InheritsTags::show()` takes `$ids` as `list<int>` by a PHPDoc tag it inherits, but a framework calls it through reflection, and nothing checks that call against the tag.
-💡 Give `show()` its own PHPDoc `@param array $ids`, which says no more than the native type and replaces the inherited tag, and pass the value to a factory method that parses it and returns a Result.
+💡 Give `show()` its own PHPDoc `@param array $ids`, which says no more than the native type and replaces the inherited tag, and pass the value to a factory method that parses it and returns a Result. Don't check the value with `assert()` or a check that throws in the method; parse it in the factory method.
 ```
 
 An inherited type on a parameter with no native type gets "Declare the native type (`string $format`), give `show()` its own PHPDoc `@param string $format`, which replaces the inherited tag, …", or, where no one native type holds the PHPDoc type, "Give `$format` a native type that covers `…`, and `show()` its own PHPDoc `@param` of that type, which replaces the inherited tag, …".
+
+Every tip ends: "Don't check the value with `assert()` or a check that throws in the method; parse it in the factory method."
 
 In an anonymous class the message begins "The anonymous class's `show()` takes …".
 

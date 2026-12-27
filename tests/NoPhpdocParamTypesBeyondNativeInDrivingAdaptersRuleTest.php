@@ -22,7 +22,7 @@ class NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRuleTest extends RuleTestCa
             [
                 '`OrderController::show()` takes `$ids` as `list<int>` by PHPDoc, but a framework calls it through reflection, and nothing checks that call against the tag.',
                 10,
-                'Declare only the native type (`array $ids`): delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result.',
+                'Declare only the native type (`array $ids`): delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result. Don\'t check the value with `assert()` or a check that throws in the method; parse it in the factory method.',
             ],
         ]);
     }
@@ -33,47 +33,47 @@ class NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRuleTest extends RuleTestCa
             [
                 '`EveryTagForm::__construct()` takes `$ids` as `list<int>` by PHPDoc, but a framework calls it through reflection, and nothing checks that call against the tag.',
                 12,
-                'Declare only the native type (`array $ids`): delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result.',
+                'Declare only the native type (`array $ids`): delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result. Don\'t check the value with `assert()` or a check that throws in the method; parse it in the factory method.',
             ],
             [
                 '`EveryTagForm::__construct()` takes `$reason` as `non-empty-string` by PHPDoc, but a framework calls it through reflection, and nothing checks that call against the tag.',
                 16,
-                'Declare only the native type (`string $reason`): delete the `@var` tag, and pass the value to a factory method that parses it and returns a Result.',
+                'Declare only the native type (`string $reason`): delete the `@var` tag, and pass the value to a factory method that parses it and returns a Result. Don\'t check the value with `assert()` or a check that throws in the method; parse it in the factory method.',
             ],
             [
                 '`EveryTagForm::__construct()` takes `$count` as `positive-int` by PHPDoc, but a framework calls it through reflection, and nothing checks that call against the tag.',
                 18,
-                'Declare only the native type (`int $count`): delete the `@phpstan-var` tag, and pass the value to a factory method that parses it and returns a Result.',
+                'Declare only the native type (`int $count`): delete the `@phpstan-var` tag, and pass the value to a factory method that parses it and returns a Result. Don\'t check the value with `assert()` or a check that throws in the method; parse it in the factory method.',
             ],
             [
                 '`EveryTagForm::list()` takes `$page` as `positive-int` by PHPDoc, but a framework calls it through reflection, and nothing checks that call against the tag.',
                 24,
-                'Declare only the native type (`int $page`): delete the `@phpstan-param` tag, and pass the value to a factory method that parses it and returns a Result.',
+                'Declare only the native type (`int $page`): delete the `@phpstan-param` tag, and pass the value to a factory method that parses it and returns a Result. Don\'t check the value with `assert()` or a check that throws in the method; parse it in the factory method.',
             ],
             [
                 '`EveryTagForm::search()` takes `$query` as `non-empty-string` by PHPDoc, but a framework calls it through reflection, and nothing checks that call against the tag.',
                 31,
-                'Declare only the native type (`string $query`): delete the `@psalm-param` tag, and pass the value to a factory method that parses it and returns a Result.',
+                'Declare only the native type (`string $query`): delete the `@psalm-param` tag, and pass the value to a factory method that parses it and returns a Result. Don\'t check the value with `assert()` or a check that throws in the method; parse it in the factory method.',
             ],
             [
                 '`EveryTagForm::page()` takes `$limit` as `int<1, 100>` by PHPDoc, but a framework calls it through reflection, and nothing checks that call against the tag.',
                 39,
-                'Declare only the native type (`int $limit`): delete the `@phpstan-param` tag, and pass the value to a factory method that parses it and returns a Result.',
+                'Declare only the native type (`int $limit`): delete the `@phpstan-param` tag, and pass the value to a factory method that parses it and returns a Result. Don\'t check the value with `assert()` or a check that throws in the method; parse it in the factory method.',
             ],
             [
                 '`EveryTagForm::maybe()` takes `$ids` as `list<int>|null` by PHPDoc, but a framework calls it through reflection, and nothing checks that call against the tag.',
                 46,
-                'Declare only the native type (`?array $ids`): delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result.',
+                'Declare only the native type (`?array $ids`): delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result. Don\'t check the value with `assert()` or a check that throws in the method; parse it in the factory method.',
             ],
             [
                 '`EveryTagForm::both()` takes `$orders` as `array<string, Order>` by PHPDoc, but a framework calls it through reflection, and nothing checks that call against the tag.',
                 53,
-                'Declare only the native type (`array $orders`): delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result.',
+                'Declare only the native type (`array $orders`): delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result. Don\'t check the value with `assert()` or a check that throws in the method; parse it in the factory method.',
             ],
             [
                 '`EveryTagForm::both()` takes `$note` as `non-empty-string` by PHPDoc, but a framework calls it through reflection, and nothing checks that call against the tag.',
                 54,
-                'Declare only the native type (`string $note`): delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result.',
+                'Declare only the native type (`string $note`): delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result. Don\'t check the value with `assert()` or a check that throws in the method; parse it in the factory method.',
             ],
         ]);
     }
@@ -84,22 +84,22 @@ class NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRuleTest extends RuleTestCa
             [
                 '`Untyped::handle()` takes `$ids` as `list<int>` by PHPDoc, but a framework calls it through reflection, and nothing checks that call against the tag.',
                 12,
-                'Declare only the native type (`array $ids`): add it, delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result.',
+                'Declare only the native type (`array $ids`): add it, delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result. Don\'t check the value with `assert()` or a check that throws in the method; parse it in the factory method.',
             ],
             [
                 '`Untyped::handle()` takes `$name` as `non-empty-string|null` by PHPDoc, but a framework calls it through reflection, and nothing checks that call against the tag.',
                 13,
-                'Declare only the native type (`?string $name`): add it, delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result.',
+                'Declare only the native type (`?string $name`): add it, delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result. Don\'t check the value with `assert()` or a check that throws in the method; parse it in the factory method.',
             ],
             [
                 '`Untyped::handle()` takes `$order` as `Order` by PHPDoc, but a framework calls it through reflection, and nothing checks that call against the tag.',
                 14,
-                'Declare only the native type (`\\IanFlanagan\\PhpstanRules\\NoPhpdocParamTypesBeyondNativeInDrivingAdapters\\Tests\\data\\orders\\Order $order`): add it, delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result.',
+                'Declare only the native type (`\\IanFlanagan\\PhpstanRules\\NoPhpdocParamTypesBeyondNativeInDrivingAdapters\\Tests\\data\\orders\\Order $order`): add it, delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result. Don\'t check the value with `assert()` or a check that throws in the method; parse it in the factory method.',
             ],
             [
                 '`Untyped::handle()` takes `$key` as `int|string` by PHPDoc, but a framework calls it through reflection, and nothing checks that call against the tag.',
                 15,
-                'Give `$key` a native type that covers `int|string`, delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result.',
+                'Give `$key` a native type that covers `int|string`, delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result. Don\'t check the value with `assert()` or a check that throws in the method; parse it in the factory method.',
             ],
         ]);
     }
@@ -110,12 +110,12 @@ class NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRuleTest extends RuleTestCa
             [
                 '`InheritsTags::show()` takes `$format` as `non-empty-string` by a PHPDoc tag it inherits, but a framework calls it through reflection, and nothing checks that call against the tag.',
                 14,
-                'Declare the native type (`string $format`), give `show()` its own PHPDoc `@param string $format`, which replaces the inherited tag, and pass the value to a factory method that parses it and returns a Result.',
+                'Declare the native type (`string $format`), give `show()` its own PHPDoc `@param string $format`, which replaces the inherited tag, and pass the value to a factory method that parses it and returns a Result. Don\'t check the value with `assert()` or a check that throws in the method; parse it in the factory method.',
             ],
             [
                 '`InheritsTags::show()` takes `$ids` as `list<int>` by a PHPDoc tag it inherits, but a framework calls it through reflection, and nothing checks that call against the tag.',
                 14,
-                'Give `show()` its own PHPDoc `@param array $ids`, which says no more than the native type and replaces the inherited tag, and pass the value to a factory method that parses it and returns a Result.',
+                'Give `show()` its own PHPDoc `@param array $ids`, which says no more than the native type and replaces the inherited tag, and pass the value to a factory method that parses it and returns a Result. Don\'t check the value with `assert()` or a check that throws in the method; parse it in the factory method.',
             ],
         ]);
     }
@@ -126,7 +126,7 @@ class NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRuleTest extends RuleTestCa
             [
                 '`UsesTrait::page()` takes `$page` as `positive-int` by PHPDoc, but a framework calls it through reflection, and nothing checks that call against the tag.',
                 10,
-                'Declare only the native type (`int $page`): delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result.',
+                'Declare only the native type (`int $page`): delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result. Don\'t check the value with `assert()` or a check that throws in the method; parse it in the factory method.',
             ],
         ]);
     }
@@ -137,7 +137,7 @@ class NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRuleTest extends RuleTestCa
             [
                 'The anonymous class\'s `show()` takes `$ids` as `list<int>` by PHPDoc, but a framework calls it through reflection, and nothing checks that call against the tag.',
                 9,
-                'Declare only the native type (`array $ids`): delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result.',
+                'Declare only the native type (`array $ids`): delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result. Don\'t check the value with `assert()` or a check that throws in the method; parse it in the factory method.',
             ],
         ]);
     }
@@ -148,7 +148,7 @@ class NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRuleTest extends RuleTestCa
             [
                 '`SelfBound::compare()` takes `$value` as `T` by PHPDoc, but a framework calls it through reflection, and nothing checks that call against the tag.',
                 18,
-                'Declare only the native type (`Comparable $value`): delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result.',
+                'Declare only the native type (`Comparable $value`): delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result. Don\'t check the value with `assert()` or a check that throws in the method; parse it in the factory method.',
             ],
         ]);
     }

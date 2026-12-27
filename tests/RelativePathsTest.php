@@ -23,12 +23,12 @@ class RelativePathsTest extends RuleTestCase
             [
                 '`OrderController::show()` takes `$ids` as `list<int>` by PHPDoc, but a framework calls it through reflection, and nothing checks that call against the tag.',
                 10,
-                'Declare only the native type (`array $ids`): delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result.',
+                'Declare only the native type (`array $ids`): delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result. Don\'t check the value with `assert()` or a check that throws in the method; parse it in the factory method.',
             ],
             [
                 '`OrderService::cancel()` takes `$ids` as `list<int>` by PHPDoc, but a framework calls it through reflection, and nothing checks that call against the tag.',
                 10,
-                'Declare only the native type (`array $ids`): delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result.',
+                'Declare only the native type (`array $ids`): delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result. Don\'t check the value with `assert()` or a check that throws in the method; parse it in the factory method.',
             ],
         ]);
     }
