@@ -8,12 +8,15 @@ use Override;
 use PhpParser\Node;
 use PhpParser\Node\Param;
 use PHPStan\Analyser\Scope;
-use PHPStan\File\FileHelper;
 use PHPStan\Node\InClassMethodNode;
 use PHPStan\Reflection\ExtendedParameterReflection;
 use PHPStan\Rules\IdentifierRuleError;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
+use PHPStan\Type\Generic\TemplateType;
+use PHPStan\Type\MixedType;
+use PHPStan\Type\Type;
+use PHPStan\Type\TypeTraverser;
 use PHPStan\Type\VerbosityLevel;
 
 /**
@@ -25,19 +28,19 @@ use PHPStan\Type\VerbosityLevel;
  */
 final readonly class NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRule implements Rule
 {
-    /** @var list<string> each path, absolute and normalized, ending in a directory separator */
+    /** @var list<list<string>> each path's segments, absolute */
     private array $directories;
 
     private PhpDocParamTags $phpDocParamTags;
 
     /**
-     * @param list<string> $paths the directories, relative to the working directory, whose classes
-     *                            a framework calls through reflection
+     * @param string $workingDirectory the directory the paths are relative to
+     * @param list<string> $paths the directories whose classes a framework calls through reflection
      */
-    public function __construct(FileHelper $fileHelper, array $paths)
+    public function __construct(private string $workingDirectory, array $paths)
     {
         $this->directories = array_map(
-            static fn (string $path): string => rtrim($fileHelper->normalizePath($fileHelper->absolutizePath($path)), '/\\') . DIRECTORY_SEPARATOR,
+            static fn (string $path): array => Paths::absolute($workingDirectory, $path),
             $paths,
         );
         $this->phpDocParamTags = new PhpDocParamTags();
@@ -79,8 +82,10 @@ final readonly class NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRule impleme
             return false;
         }
 
+        $file = Paths::absolute($this->workingDirectory, $fileName);
+
         foreach ($this->directories as $directory) {
-            if (str_starts_with($fileName, $directory)) {
+            if (Paths::contains($directory, $file)) {
                 return true;
             }
         }
@@ -91,14 +96,35 @@ final readonly class NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRule impleme
     /**
      * Whether every value of the PHPDoc type is one of the native type, and some value of the
      * native type is not one of the PHPDoc type. A PHPDoc type that is wider, or incompatible,
-     * PHPStan does not take, and reports itself.
+     * PHPStan does not take, and reports itself. A template type says only what its bound says.
      */
     private static function saysMoreThanNative(ExtendedParameterReflection $parameter): bool
     {
-        $phpDocType = $parameter->getPhpDocType();
+        $phpDocType = self::bounds($parameter->getPhpDocType(), []);
         $nativeType = $parameter->getNativeType();
 
         return $nativeType->isSuperTypeOf($phpDocType)->yes() && !$phpDocType->isSuperTypeOf($nativeType)->yes();
+    }
+
+    /**
+     * The type with each template type in it replaced by its bound. A template type within its own
+     * bound (`T of Comparable<T>`) becomes `mixed` there, which says nothing more of it.
+     *
+     * @param list<string> $within the template types whose bounds are being replaced
+     */
+    private static function bounds(Type $type, array $within): Type
+    {
+        return TypeTraverser::map($type, static function (Type $type, callable $traverse) use ($within): Type {
+            if (!$type instanceof TemplateType) {
+                return $traverse($type);
+            }
+
+            $name = $type->getScope()->describe() . ' ' . $type->getName();
+
+            return in_array($name, $within, true)
+                ? new MixedType()
+                : self::bounds($type->getBound(), [...$within, $name]);
+        });
     }
 
     /**

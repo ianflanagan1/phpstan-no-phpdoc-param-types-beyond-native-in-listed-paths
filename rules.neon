@@ -13,6 +13,7 @@ services:
     -
         class: IanFlanagan\PhpstanRules\NoPhpdocParamTypesBeyondNativeInDrivingAdapters\NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRule
         arguments:
+            workingDirectory: %currentWorkingDirectory%
             paths: %noPhpdocParamTypesBeyondNativeInDrivingAdapters.paths%
         tags:
             - phpstan.rules.rule
