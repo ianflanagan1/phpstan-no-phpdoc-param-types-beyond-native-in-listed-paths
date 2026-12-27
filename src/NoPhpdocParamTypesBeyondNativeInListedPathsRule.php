@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoPhpdocParamTypesBeyondNativeInDrivingAdapters;
+namespace IanFlanagan\PhpstanRules\NoPhpdocParamTypesBeyondNativeInListedPaths;
 
 use Override;
 use PhpParser\Node;
@@ -26,7 +26,7 @@ use PHPStan\Type\VerbosityLevel;
  *
  * @implements Rule<InClassMethodNode>
  */
-final readonly class NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRule implements Rule
+final readonly class NoPhpdocParamTypesBeyondNativeInListedPathsRule implements Rule
 {
     /** @var list<list<string>> each path's segments, absolute */
     private array $directories;

@@ -1,6 +1,6 @@
 {
-    "name": "ianflanagan1/phpstan-no-phpdoc-param-types-beyond-native-in-driving-adapters",
-    "description": "PHPStan rule reporting PHPDoc parameter types beyond the native type on the public methods of driving adapters, which a framework calls through reflection",
+    "name": "ianflanagan1/phpstan-no-phpdoc-param-types-beyond-native-in-listed-paths",
+    "description": "PHPStan rule reporting PHPDoc parameter types beyond the native type on the public methods of classes in listed directories, for driving adapters a framework calls through reflection",
     "type": "phpstan-extension",
     "license": "MIT",
     "keywords": ["phpstan", "phpstan-extension", "phpstan-rule", "phpdoc", "static analysis"],
@@ -19,12 +19,12 @@
     },
     "autoload": {
         "psr-4": {
-            "IanFlanagan\\PhpstanRules\\NoPhpdocParamTypesBeyondNativeInDrivingAdapters\\": "src/"
+            "IanFlanagan\\PhpstanRules\\NoPhpdocParamTypesBeyondNativeInListedPaths\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "IanFlanagan\\PhpstanRules\\NoPhpdocParamTypesBeyondNativeInDrivingAdapters\\Tests\\": "tests/"
+            "IanFlanagan\\PhpstanRules\\NoPhpdocParamTypesBeyondNativeInListedPaths\\Tests\\": "tests/"
         },
         "classmap": [
             "tests/data/"

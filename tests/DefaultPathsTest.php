@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoPhpdocParamTypesBeyondNativeInDrivingAdapters\Tests;
+namespace IanFlanagan\PhpstanRules\NoPhpdocParamTypesBeyondNativeInListedPaths\Tests;
 
-use IanFlanagan\PhpstanRules\NoPhpdocParamTypesBeyondNativeInDrivingAdapters\NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRule;
+use IanFlanagan\PhpstanRules\NoPhpdocParamTypesBeyondNativeInListedPaths\NoPhpdocParamTypesBeyondNativeInListedPathsRule;
 use Override;
 use PHPStan\Rules\Rule;
 use PHPStan\Testing\RuleTestCase;
@@ -12,7 +12,7 @@ use PHPStan\Testing\RuleTestCase;
 /**
  * The rule as rules.neon builds it, with its default empty paths
  *
- * @extends RuleTestCase<NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRule>
+ * @extends RuleTestCase<NoPhpdocParamTypesBeyondNativeInListedPathsRule>
  */
 class DefaultPathsTest extends RuleTestCase
 {
@@ -30,6 +30,6 @@ class DefaultPathsTest extends RuleTestCase
     #[Override]
     protected function getRule(): Rule
     {
-        return self::getContainer()->getByType(NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRule::class);
+        return self::getContainer()->getByType(NoPhpdocParamTypesBeyondNativeInListedPathsRule::class);
     }
 }

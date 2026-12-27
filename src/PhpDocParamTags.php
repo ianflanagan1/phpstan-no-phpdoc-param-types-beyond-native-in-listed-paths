@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoPhpdocParamTypesBeyondNativeInDrivingAdapters;
+namespace IanFlanagan\PhpstanRules\NoPhpdocParamTypesBeyondNativeInListedPaths;
 
 use PhpParser\Comment\Doc;
 use PhpParser\Node\Param;

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoPhpdocParamTypesBeyondNativeInDrivingAdapters\Tests;
+namespace IanFlanagan\PhpstanRules\NoPhpdocParamTypesBeyondNativeInListedPaths\Tests;
 
-use IanFlanagan\PhpstanRules\NoPhpdocParamTypesBeyondNativeInDrivingAdapters\NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRule;
+use IanFlanagan\PhpstanRules\NoPhpdocParamTypesBeyondNativeInListedPaths\NoPhpdocParamTypesBeyondNativeInListedPathsRule;
 use Override;
 use PHPStan\Rules\Rule;
 use PHPStan\Testing\RuleTestCase;
@@ -13,7 +13,7 @@ use PHPStan\Testing\RuleTestCase;
  * The rule with paths relative to a working directory at the repository's root, written with a
  * trailing separator, and with `./` and `..` segments
  *
- * @extends RuleTestCase<NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRule>
+ * @extends RuleTestCase<NoPhpdocParamTypesBeyondNativeInListedPathsRule>
  */
 class RelativePathsTest extends RuleTestCase
 {
@@ -36,6 +36,6 @@ class RelativePathsTest extends RuleTestCase
     #[Override]
     protected function getRule(): Rule
     {
-        return new NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRule(dirname(__DIR__), ['tests/data/http/', './tests/data/http-client/../orders']);
+        return new NoPhpdocParamTypesBeyondNativeInListedPathsRule(dirname(__DIR__), ['tests/data/http/', './tests/data/http-client/../orders']);
     }
 }

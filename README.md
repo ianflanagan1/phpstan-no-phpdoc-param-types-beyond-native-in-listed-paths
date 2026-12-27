@@ -1,18 +1,18 @@
-# phpstan-no-phpdoc-param-types-beyond-native-in-driving-adapters
+# phpstan-no-phpdoc-param-types-beyond-native-in-listed-paths
 
-A PHPStan rule that reports a parameter of a driving adapter's public method whose PHPDoc type says more than its native type. A framework calls a driving adapter (a controller, a command or message handler) through reflection, so PHPStan checks no call against the PHPDoc type, yet takes it as true in the method's body.
+A PHPStan rule that reports a parameter of a public method, in a class under the directories its `paths` parameter lists, whose PHPDoc type says more than its native type. List the directories of driving adapters: a framework calls a driving adapter (a controller, a command or message handler) through reflection, so PHPStan checks no call against the PHPDoc type, yet takes it as true in the method's body.
 
 ## Installation
 
 ```sh
-composer require --dev ianflanagan1/phpstan-no-phpdoc-param-types-beyond-native-in-driving-adapters
+composer require --dev ianflanagan1/phpstan-no-phpdoc-param-types-beyond-native-in-listed-paths
 ```
 
 With [phpstan/extension-installer](https://github.com/phpstan/extension-installer) the rule is enabled automatically. Otherwise, include it in your `phpstan.neon`:
 
 ```neon
 includes:
-    - vendor/ianflanagan1/phpstan-no-phpdoc-param-types-beyond-native-in-driving-adapters/rules.neon
+    - vendor/ianflanagan1/phpstan-no-phpdoc-param-types-beyond-native-in-listed-paths/rules.neon
 ```
 
 Requires PHP 8.3+ and PHPStan 2.1+.
@@ -23,7 +23,7 @@ The rule reports nothing until its `paths` parameter names the directories whose
 
 ```neon
 parameters:
-    noPhpdocParamTypesBeyondNativeInDrivingAdapters:
+    noPhpdocParamTypesBeyondNativeInListedPaths:
         paths:
             - src/Http
             - src/Console

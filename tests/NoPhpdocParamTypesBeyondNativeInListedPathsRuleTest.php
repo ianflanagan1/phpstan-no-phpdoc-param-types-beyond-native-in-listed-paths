@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoPhpdocParamTypesBeyondNativeInDrivingAdapters\Tests;
+namespace IanFlanagan\PhpstanRules\NoPhpdocParamTypesBeyondNativeInListedPaths\Tests;
 
-use IanFlanagan\PhpstanRules\NoPhpdocParamTypesBeyondNativeInDrivingAdapters\NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRule;
+use IanFlanagan\PhpstanRules\NoPhpdocParamTypesBeyondNativeInListedPaths\NoPhpdocParamTypesBeyondNativeInListedPathsRule;
 use Override;
 use PHPStan\Rules\Rule;
 use PHPStan\Testing\RuleTestCase;
@@ -12,9 +12,9 @@ use PHPStan\Testing\RuleTestCase;
 /**
  * The rule as rules.neon builds it, with paths naming tests/data/http
  *
- * @extends RuleTestCase<NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRule>
+ * @extends RuleTestCase<NoPhpdocParamTypesBeyondNativeInListedPathsRule>
  */
-class NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRuleTest extends RuleTestCase
+class NoPhpdocParamTypesBeyondNativeInListedPathsRuleTest extends RuleTestCase
 {
     public function test_a_param_tag_narrower_than_the_native_type_of_a_public_method_under_the_paths_is_reported(): void
     {
@@ -94,7 +94,7 @@ class NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRuleTest extends RuleTestCa
             [
                 '`Untyped::handle()` takes `$order` as `Order` by PHPDoc, but a framework calls it through reflection, and nothing checks that call against the tag.',
                 14,
-                'Declare only the native type (`\\IanFlanagan\\PhpstanRules\\NoPhpdocParamTypesBeyondNativeInDrivingAdapters\\Tests\\data\\orders\\Order $order`): add it, delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result. Don\'t check the value with `assert()` or a check that throws in the method; parse it in the factory method.',
+                'Declare only the native type (`\\IanFlanagan\\PhpstanRules\\NoPhpdocParamTypesBeyondNativeInListedPaths\\Tests\\data\\orders\\Order $order`): add it, delete the `@param` tag, and pass the value to a factory method that parses it and returns a Result. Don\'t check the value with `assert()` or a check that throws in the method; parse it in the factory method.',
             ],
             [
                 '`Untyped::handle()` takes `$key` as `int|string` by PHPDoc, but a framework calls it through reflection, and nothing checks that call against the tag.',
@@ -172,6 +172,6 @@ class NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRuleTest extends RuleTestCa
     #[Override]
     protected function getRule(): Rule
     {
-        return self::getContainer()->getByType(NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRule::class);
+        return self::getContainer()->getByType(NoPhpdocParamTypesBeyondNativeInListedPathsRule::class);
     }
 }

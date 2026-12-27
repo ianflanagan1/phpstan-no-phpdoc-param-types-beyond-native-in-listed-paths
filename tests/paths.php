@@ -6,7 +6,7 @@ declare(strict_types=1);
 // fixtures' directory by its absolute path
 return [
     'parameters' => [
-        'noPhpdocParamTypesBeyondNativeInDrivingAdapters' => [
+        'noPhpdocParamTypesBeyondNativeInListedPaths' => [
             'paths' => [__DIR__ . '/data/http'],
         ],
     ],
