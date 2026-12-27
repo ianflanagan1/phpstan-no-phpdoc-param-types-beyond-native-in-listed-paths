@@ -1,0 +1,18 @@
+parametersSchema:
+    noPhpdocParamTypesBeyondNativeInDrivingAdapters: structure([
+        # The directories, relative to the working directory, whose classes a framework calls
+        # through reflection: controllers, command and message handlers
+        paths: listOf(string())
+    ])
+
+parameters:
+    noPhpdocParamTypesBeyondNativeInDrivingAdapters:
+        paths: []
+
+services:
+    -
+        class: IanFlanagan\PhpstanRules\NoPhpdocParamTypesBeyondNativeInDrivingAdapters\NoPhpdocParamTypesBeyondNativeInDrivingAdaptersRule
+        arguments:
+            paths: %noPhpdocParamTypesBeyondNativeInDrivingAdapters.paths%
+        tags:
+            - phpstan.rules.rule
